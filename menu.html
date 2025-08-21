@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menú Shogun</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      background: #f0ede8;
+      color: #333;
+      padding: 2rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #d32f2f;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    /* Card base */
+    .menu-section {
+      position: relative;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
+      border: 1px solid rgba(200,200,200,0.3);
+    }
+
+    /* Oculta los items si está collapsed */
+    .menu-section.collapsed .menu-items {
+      display: none;
+    }
+
+    /* Estado expandido: difumina el fondo */
+    .menu-section:not(.collapsed) {
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .menu-section h2 {
+      padding: 1rem 1.5rem;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #2e2e2e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .menu-section h2 span {
+      font-size: 1rem;
+      color: #777;
+    }
+
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+      padding: 1rem 1.5rem 1.5rem;
+    }
+
+    .menu-item {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #d32f2f;
+    }
+
+    .menu-item ul {
+      list-style: none;
+      margin-bottom: 0.8rem;
+    }
+
+    .menu-item ul li {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .menu-item .price {
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-align: right;
+      color: #333;
+    }
+    /* Imagen general de la sección */
+    .card-image {
+      width: 100%;
+      display: block;
+      border-radius: 16px 16px 0 0;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Oculta la imagen de sección al expandir */
+    .menu-section:not(.collapsed) .card-image {
+      display: none;
+      pointer-events: none;
+    }
+
+    /* Imagen de cada platillo (oculta por defecto) */
+    .item-image {
+      width: 100%;
+      display: none;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Muestra la imagen de los platillos al expandir */
+    .menu-section:not(.collapsed) .item-image {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Shogun sushi</h1>
+    <p>El rincón japones</p>
+  </header>
+
+  <main>
+    <section class="menu-section collapsed" id="sushi-maki">
+      <h2>
+        Sushi Maki
+        <span>6 disponibles</span>
+      </h2>
+      <!--Imagen de la sección-->
+      <img style="width: 300px;border-radius: 10%; margin-left: 35px;" src="./Maki.jpg"
+        class="card-image"
+        alt="Sección Sushi Maki"/>
+
+      <div class="menu-items">
+        <div class="menu-item">
+      <!-- 2) Imagen específica de este platillo -->
+          <img src="./Maki.jpg"
+           class="item-image"
+           alt="Maki"/>
+
+          <h3>Vegetariano</h3>
+          <ul>
+            <li>Alga por fuera</li>
+            <li>Relleno de:</li>
+            <li>Queso crema</li>
+            <li>Pepino</li>
+            <li>Aguacate</li>
+          </ul>
+          <div class="price">$80</div>
+        </div>
+        <div class="menu-item">
+              <!-- 2) Imagen específica de este platillo -->
+          <img src="./Maki.jpg"
+           class="item-image"
+           alt="Maki"/>
+          <h3>California</h3>
+          <ul>
+            <li>Alga por fuera</li>
+            <li>Relleno de:</li>
+            <li>Surimi</li>
+            <li>Aguacate</li>
+            <li>Queso crema</li>
+            <li>Pepino</li>
+          </ul>
+          <div class="price">$80</div>
+        </div>
+        <div class="menu-item">
+                <!-- 2) Imagen específica de este platillo -->
+          <img src="./Maki.jpg"
+           class="item-image"
+           alt="Maki"/>
+          <h3>México</h3>
+          <ul>
+            <li>Alga por fuera</li>
+            <li>Relleno de:</li>
+            <li>Camarón</li>
+            <li>Aguacate</li>
+            <li>Queso crema</li>
+            <li>Pepino</li>
+          </ul>
+          <div class="price">$80</div>
+        </div>
+        <div class="menu-item">
+          <!-- 2) Imagen específica de este platillo -->
+          <img src="./Maki.jpg"
+           class="item-image"
+           alt="Maki"/>
+          <h3>Tampico</h3>
+          <ul>
+            <li>Alga por fuera</li>
+            <li>Relleno de:</li>
+            <li>Ensalada de Surimi</li>
+            <li>Condimentado con Sishimi</li>
+          </ul>
+          <div class="price">$85</div>
+        </div>
+        <div class="menu-item">
+          <!-- 2) Imagen específica de este platillo -->
+          <img style="width: 290px;" src="./temaki.jpg"
+           class="item-image"
+           alt="Temaki"/>
+          <h3>Temaki</h3>
+          <ul>
+            <li>Cono de Alga</li>
+            <li>Relleno de:</li>
+            <li>Arroz</li>
+            <li>Aguacate</li>
+            <li>Queso crema</li>
+            <li>Pepino</li>
+            <li style="color: rgb(252, 129, 81);">Marisco a elegir*</li>
+          </ul>
+          <div class="price">$70</div>
+        </div>
+          <div class="menu-item">
+          <!-- 2) Imagen específica de este platillo -->
+          <img src="./Yaket.jpg"
+           class="item-image"
+           alt="Maki de Salmón"/>
+          <h3>Yaket</h3>
+          <ul>
+            <li>Bola de arroz empanizada</li>
+            <li>Rellena de:</li>
+            <li>Aguacate</li>
+            <li>Queso crema</li>
+            <li>Pepino</li>
+            <li style="color: rgb(252, 129, 81);">Marisco a elegir*</li>
+          </ul>
+          <div class="price">$90</div>
+        </div>
+      </div>
+    </section>
+        <!-- Sushi Roll -->
+    <section class="menu-section" id="sushi-roll">
+      <h2>
+        Sushi Roll
+        <span>5 disponibles</span>
+      </h2>
+        <!-- 1) Imagen genérica de la sección -->
+      <img style="width: 300px;border-radius: 10%; margin-left: 35px;" src="./Takemi.jpg"
+       class="card-image"
+       alt="Sección Sushi Roll"/>
+
+      <div class="menu-items">
+        <div class="menu-item">
+          <!-- 2) Imagen específica de este platillo -->
+          <img src="./Takemi.jpg"
+           class="item-image"
+           alt="Takemi"/>
+
+          <h3>Takemi (Empanizado)</h3>
+          <ul>
+            <li>Empanizado por fuera</li>
+            <li>Relleno de:</li>
+            <li>Queso crema</li>
+            <li>Aguacate</li>
+            <li>Pepino</li>
+            <li style="color: rgb(252, 129, 81);">Marisco a elegir*</li>
+            <li></li>
+          </ul>
+          <div class="price">$90</div>
+        </div>
+        <div class="menu-item">
+          <!-- 2) Imagen específica de este platillo -->
+          <img src="./Takemi.jpg"
+           class="item-image"
+           alt="Takemi"/>
+
+          <h3>Mar y tierra</h3>
+          <ul>
+            <li>Empanizado por fuera</li>
+            <li>Relleno de:</li>
+            <li>Aguacate</li>
+            <li>Queso crema</li>
+            <li>Camarón</li>
+            <li>Res</li>
+          </ul>
+          <div class="price">$100</div>
+        </div>
+        <div class="menu-item">
+          <!-- 2) Imagen específica de este platillo -->
+          <img src="./Philadelphia.jpg"
+           class="item-image"
+           alt="Philadelphia"/>
+          <h3>Philadelphia</h3>
+          <ul>
+            <li>Forrado de queso crema</li>
+            <li>Relleno de:</li>
+            <li>Pepino</li>
+            <li>Aguacate</li>
+            <li style="color: rgb(252, 129, 81);">Marisco a elegir*</li>
+          </ul>
+          <div class="price">$100</div>
+        </div>
+        <div class="menu-item">
+          <h3>Abocado</h3>
+          <ul>
+            <li>Forrado de aguacate</li>
+            <li>Relleno de:</li>
+            <li>Pepino</li>
+            <li>queso crema</li>
+            <li style="color: rgb(252, 129, 81);">Marisco a elegir*</li>
+          </ul>
+          <div class="price">$130</div>
+        </div>
+        <div class="menu-item">
+          <!-- 2) Imagen específica de este platillo -->
+          <img src="./Banana.jpg"
+           class="item-image"
+           alt="Banana"/>
+          <h3>Banana</h3>
+          <ul>
+            <li>Forrado de plátano macho</li>
+            <li>Relleno de:</li>
+            <li>Queso crema</li>
+            <li>Surimi</li>
+          </ul>
+          <div class="price">$85</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sushi Especial -->
+    <section class="menu-section" id="sushi-especial">
+      <h2>
+        Sushi Especial
+        <span>6 disponibles</span>
+      </h2>
+      <!-- 1) Imagen genérica de la sección -->
+      <img style="width: 300px; border-radius: 10%; margin-left: 35px;" src="./CocoNut.jpg"
+       class="card-image"
+       alt="Sección Sushi Especial"/>
+
+      <div class="menu-items">
+        <div class="menu-item">
+          <h3>Kani</h3>
+          <ul>
+            <li>Cubierto de Queso crema y Surimi</li>
+            <li>Relleno de:</li>
+            <li>Pepino</li>
+            <li>Aguacate</li>
+          </ul>
+          <div class="price">$100</div>
+        </div>
+        <div class="menu-item">
+          <!-- 2) Imagen específica de este platillo -->
+          <img src="./Philadelphia Empanizado.jpg"
+           class="item-image"
+           alt="Philadelphia Empanizado"/>
+          <h3>Philadelphia Empanizado</h3>
+          <ul>
+            <li>Cubierto de Queso crema y Empanizado</li>
+            <li>Relleno de:</li>
+            <li>Aguacate</li>
+            <li>Pepino</li>
+            <li style="color: rgb(252, 129, 81);">Marisco a elegir*</li>
+          </ul>
+          <div class="price">$120</div>
+        </div>
+        <div class="menu-item">
+            <!-- 2) Imagen específica de este platillo -->
+          <img src="./Banana Especial.jpg"
+           class="item-image"
+           alt="Banana Especial"/>
+          <h3>Banana Especial</h3>
+          <ul>
+            <li>Forrado de plátano macho</li>
+            <li>Relleno de:</li>
+            <li>Queso crema</li>
+            <li>Surimi</li>
+            <li>Y coronado (topping) con camarones empanizados y ensalada de Surimi</li>
+          </ul>
+          <div class="price">$135</div>
+        </div>
+        <div class="menu-item">
+          <h3>Tres quesos</h3>
+          <ul>
+            <li>Empanizado por fuera</li>
+            <li>Cubierto de tres tipos de quesos (Philadelphia, Manchego y Queso cheddar)</li>
+            <li>Relleno de:</li>
+            <li>Camarón</li>
+            <li>Aguacate</li>
+          </ul>
+          <div class="price">$125</div>
+        </div>
+        <div class="menu-item">
+          <h3>Eby Especial</h3>
+          <ul>
+            <li>Cubierto de Queso crema y Camarón</li>
+            <li>Relleno de:</li>
+            <li>Pepino</li>
+            <li>Aguacate</li>
+          </ul>
+          <div class="price">$140</div>
+        </div>
+        <div class="menu-item">
+          <!-- 2) Imagen específica de este platillo -->
+          <img src="./CocoNut.jpg"
+           class="item-image"
+           alt="CocoNut"/>
+          <h3>Coconut Especial</h3>
+          <ul>
+            <li>Cubierto de Queso Philadelphia y coco tostado</li>
+            <li>Relleno de:</li>
+            <li>Pepino</li>
+            <li>Aguacate</li>
+            <li style="color: rgb(252, 129, 81);">Marisco a elegir*</li>
+          </ul>
+          <div class="price">$130</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platillos de Plancha – Entradas -->
+    <section class="menu-section" id="plancha-entradas">
+      <h2>
+        Platillos de Plancha – Entradas
+        <span>4 disponibles</span>
+      </h2>
+      <!-- 1) Imagen genérica de la sección -->
+      <img style="width: 300px; border-radius: 10%; margin-left: 35px;" src="./Gyosas.jpg"
+       class="card-image"
+       alt="Sección Plancha Entradas"/>
+
+      <div class="menu-items">
+        <div class="menu-item">
+          <h3>Yakitori</h3>
+          <ul>
+            <li>3 Brochetas asadas a la planca bañadas en salsa agridulce y anguila</li>
+            <li style="color: rgb(252, 129, 81);">Opciones:</li>
+            <li>Pollo</li>
+            <li>Camarón</li>
+            <li>Mixto</li>
+          </ul>
+          <div class="price">$75</div>
+        </div>
+        <div class="menu-item">
+          <h3>Kushiague</h3>
+          <ul>
+            <li>3 Brochetas empanizadas bañadas en salsa kushiague</li>
+            <li style="color: rgb(252, 129, 81);">Opciones:</li>
+            <li>Plátano</li>
+            <li>Queso</li>
+            <li>Camarón</li>
+            <li>Mixto</li>
+          </ul>
+          <div class="price">Sencillas $40<br>Mixto $60</div>
+        </div>
+        <div class="menu-item">
+          <h3>Rollos Primavera</h3>
+          <ul>
+            <li>Tortilla de harina de arroz rellenos de verdura</li>
+            <li style="color: rgb(252, 129, 81);">Opciones:</li>
+            <li>Sencillo (solo verdura)</li>
+            <li>Queso</li>
+            <li>Pollo</li>
+            <li>Camarón</li>
+          </ul>
+          <div class="price">Sencillas $40 <br>Mixto $60</div>
+        </div>
+        <div class="menu-item">
+        <!-- 2) Imagen específica de este platillo -->
+          <img src="./Gyosas.jpg"
+           class="item-image"
+           alt="Gyosas"/>
+
+          <h3>Gyosas</h3>
+          <ul>
+            <li>Empanadas japonesas</li>
+            <li>Rellenas de:</li>
+            <li>Verduras</li>
+            <li>Acompañadas con una cama de arroz frito</li>
+            <li style="color: rgb(252, 129, 81);">Opciones:</li>
+            <li>Camarón</li>
+            <li>Pollo</li>
+          </ul>
+          <div class="price">$140</div>
+        </div><div class="menu-item">
+          <h3>Yakimeshi</h3>
+          <ul>
+            <li>Arroz frito condimentado con verdura picada y salsa de soya</li>
+            <li style="color: rgb(252, 129, 81);">Opciones:</li>
+            <li>Pollo</li>
+            <li>Camarón</li>
+            <li>Mixto</li>
+            <li>Sencillo</li>
+          </ul>
+          <div class="price">$80 <br> Sencillo $50</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platillos de Plancha – Plato Fuerte -->
+    <section class="menu-section" id="plancha-fuerte">
+      <h2>
+        Platillos de Plancha – Plato Fuerte
+        <span>6 disponibles</span>
+      </h2>
+      <img src="./Yakimeshi Especial.jpg"
+       class="card-image"
+       alt="Sección Plancha Plato Fuerte"/>
+
+      <div class="menu-items">
+        <div class="menu-item">
+        <!-- 2) Imagen específica de este platillo -->
+          <img src="./Yakimeshi Especial.jpg"
+           class="item-image"
+           alt="Yakimeshi Especial"/>
+
+          <h3>Yakimeshi Especial</h3>
+          <ul>
+            <li>Arroz frito con pollo y camarón</li>
+            <li>Acompañado de:</li>
+            <li>Aguacate</li>
+            <li>Ensalada de Surimi</li>
+            <li>Queso crema</li>
+          </ul>
+          <div class="price">$130</div>
+        </div>
+        <div class="menu-item">
+          <!-- 2) Imagen específica de este platillo -->
+          <img src="./Eby Fry.jpg"
+           class="item-image"
+           alt="Eby Fry"/>
+
+          <h3>Eby Fry</h3>
+          <ul>
+            <li>6 Piezas de Camarón empanizado rellenas de queso crema</li>
+            <li>Acompañado de:</li>
+            <li>Arroz frito</li>
+            <li>Aguacate</li>
+            <li>Ensalada de Surimi</li>
+          </ul>
+          <div class="price">$130</div>
+        </div>
+        <div class="menu-item">
+          <h3>Saiyuri</h3>
+          <ul>
+            <li>Pollo o camarón capeado bañado en salsa agridulce</li>
+            <li>Acompañado de:</li>
+            <li>Arroz frito</li>
+          </ul>
+          <div class="price">Pollo $130<br> Camarón $135</div>
+        </div>
+        <div class="menu-item">
+          <h3>Tempura</h3>
+          <ul>
+            <li>Camarón o pollo capeado</li>
+            <li>Acompañado de:</li>
+            <li>Arroz frito</li>
+          </ul>
+          <div class="price">$125</div>
+        </div>
+        <div class="menu-item">
+          <h3>Harumaky</h3>
+          <ul>
+            <li>Verduras a la plancha con Arroz frito</li>
+            <li>Acompañado de:</li>
+            <li>Dos rollos primavera rellenos de verdura bañados en salsa de anguila</li>
+          </ul>
+          <div class="price">$120</div>
+        </div>
+        <div class="menu-item">
+        <!-- 2) Imagen específica de este platillo -->
+          <img src="./Tepanyaki.jpg"
+           class="item-image"
+           alt="Tepanyaki"/>
+
+
+          <h3>Tepanyaki</h3>
+          <ul>
+            <li>Verduras a la plancha con germinado de soya</li>
+            <li>Acompañado de:</li>
+            <li>Arroz frito</li>
+            <li>Opciones:</li>
+            <li>Pollo</li>
+            <li>Camarón</li>
+            <li>Mixto</li>
+          </ul>
+          <div class="price">$145</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platillos Fríos -->
+    <section class="menu-section" id="platillos-frios">
+      <h2>
+        Platillos Fríos
+        <span>2 disponibles</span>
+      </h2>
+      <div class="menu-items">
+        <div class="menu-item">
+          <h3>Gohan</h3>
+          <ul>
+            <li>Arroz blanco al vapor</li>
+          </ul>
+          <div class="price">$40</div>
+        </div>
+        <div class="menu-item">
+          <h3>Gohan Especial</h3>
+          <ul>
+            <li>Arroz blanco al vapor</li>
+            <li>Acompañado de:</li>
+            <li>Queso crema</li>
+            <li>Pepino</li>
+            <li>Condimentado con Sishimi(picante)</li>
+          </ul>
+          <div class="price">$100</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bebidas -->
+    <section class="menu-section" id="bebidas">
+      <h2>
+        Bebidas
+        <span>3 disponibles</span>
+      </h2>
+    <!-- 1) Imagen genérica de la sección -->
+      <img style="width: 300px; border-radius: 10%; margin-left: 35px;" src="./te oolong.jpg"
+       class="card-image"
+       alt="Sección Bebidas"/>
+  
+      <div class="menu-items">
+        <div class="menu-item">
+          <h3>Té Helado</h3>
+          <ul>
+            <li>Fuzetea</li>
+            <li>Té de Jazmin</li>
+          </ul>
+          <div class="price">$25</div>
+        </div>
+        <div class="menu-item">
+          <h3>Calpico</h3>
+          <ul>
+            <li>Bebida tradicional japonesa lactea</li>
+            <li>Servido frío y embotellado</li>
+          </ul>
+          <div class="price">$25</div>
+        </div>
+        <div class="menu-item">      
+          <h3>Bebidas de importación</h3>
+          <ul>
+            <li>Bebidas Japonesas</li>
+          </ul>
+          <div class="price">$45</div>
+        </div>
+        <div class="menu-item">
+          <h3>Refresco</h3>
+          <ul>
+            <li>Sabores de la familia Coca Cola</li>
+          </ul>
+          <div class="price">$25</div>
+        </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('.menu-section h2').forEach(header => {
+      header.addEventListener('click', () => {
+        header.parentElement.classList.toggle('collapsed');
+      });
+    });
+  </script>
+</body>
+</html>
